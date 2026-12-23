@@ -154,7 +154,7 @@ If `get_review_results` blocks for a while and then returns `status: completed`,
 
 ## Step 6: Extend project instructions (optional — ask first)
 
-Most of Rami's workflow loads only when a Rami command or Codex skill runs, so it does **not** belong in always-on project instructions. There is one exception worth persisting: the **state-ownership rule**, so an agent working on an unrelated task never resolves a Rami thread the wrong way (via the GitHub UI or `gh`, which Rami doesn't ingest).
+Most of Rami's workflow loads only when a Rami command or Codex skill runs, so it does **not** belong in always-on project instructions. There is one exception worth persisting: the **state-ownership rule**, so an agent working on an unrelated task knows to use Rami's MCP tools for findings and check the review state through Rami.
 
 **Only do this with explicit consent.** Ask:
 
@@ -172,9 +172,9 @@ If they agree:
    <!-- rami:begin (managed by /rami:setup) -->
    ## Rami code review
    - Use `/rami:review` to review the current PR; it is ready only when `ready_for_review` is true.
-   - Rami owns its review threads. Resolve findings ONLY via Rami's MCP tools (rebut/defer/dismiss).
-     Never resolve, reply to, or close a Rami thread via the GitHub UI, `gh`, or GitHub MCP — Rami
-     does not ingest those actions and the thread keeps blocking `ready_for_review`.
+   - Use Rami's MCP tools to act on findings in an agent workflow. Use `rebut` for an eligible dispute.
+     If the person asking is neither the PR author nor someone with write access to the target repository, explain who can rebut. Do not submit it on their behalf through your credentials or another channel. If you can't dispute a finding yourself, reply directly under Rami's comment with your evidence and ask the pull request's author or a maintainer with write access to dispute it. Rami judges their dispute, and they can point to your reply.
+     Do not resolve a Rami thread by hand. That does not verify a fix. Use `get_review_results` to check the finding.
    <!-- rami:end -->
    ```
 

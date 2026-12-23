@@ -5,7 +5,7 @@ description: Use when the user wants to challenge, rebut, or dispute a Rami code
 
 # Rami Rebut Finding
 
-Use the Rami MCP `rebut` tool to challenge a finding. This is the only sanctioned channel for disagreement. Nothing posted to the GitHub review thread itself — whether via the web UI, the REST/GraphQL API, the `gh` CLI, or any GitHub MCP server — flows into Rami's state machine.
+As an agent, use the Rami MCP `rebut` tool to challenge a finding. If the person asking is neither the PR author nor someone with write access to the target repository, explain who can rebut. Do not submit it on their behalf through your credentials or another channel. If you can't dispute a finding yourself, reply directly under Rami's comment with your evidence and ask the pull request's author or a maintainer with write access to dispute it. Rami judges their dispute, and they can point to your reply. On GitHub, the PR author or a writer on the target repository can dispute an open finding by replying directly under Rami's comment with evidence. Rami judges the reply if it classifies it as a rebuttal. For an explicit dispute, use `rebut`, `disagree`, or `challenge` as the first word after the Rami command trigger in that reply, followed by evidence. When Rami judges the dispute, it replies with its verdict. A GitHub dispute from someone who is neither the PR author nor a writer gets no verdict. A plain reply is silent when permission cannot be read. An explicit rebuttal can get a failed reply if Rami cannot read the permission. MCP returns a permission error instead of a verdict. Explicit questions keep their plan's access rules. Dispute each finding through one channel, using `rebut` or replying directly under Rami's comment. After a verdict, move on unless you have new evidence. If you do, dispute again through the same channel.
 
 ## Decide first: rebut, fix, defer, or dismiss
 
@@ -50,15 +50,14 @@ If your reason doesn't fit one of these, you don't have a rebuttal — fix the i
 
 ## Forbidden actions when a rebuttal fails
 
-If Rami returns `partial` or `invalid`, **do not** attempt to work around it via any GitHub-side channel. None of the following change Rami's state, regardless of whether they are issued through the web UI, the REST/GraphQL API, the `gh` CLI, or a GitHub MCP server:
+If Rami returns `partial` or `invalid`, address the remaining concern in code or ask the user how to proceed. While working as an agent, avoid these actions on Rami threads:
 
-- Posting a plain reply to the GitHub review thread (web UI reply box, `POST /pulls/:n/comments` with `in_reply_to`, `gh pr review` / `gh api`, or a GitHub MCP `add_pull_request_review_comment_reply` tool).
 - Clicking "Resolve conversation" on the thread, or the equivalent `gh api` / GraphQL `resolveReviewThread` / GitHub MCP call.
 - Editing, deleting, or hiding the Rami review comment by any means.
 - Dismissing the Rami review on GitHub.
 - Approving and merging while `ready_for_review` is `false`.
 
-A thread that looks resolved on GitHub — by any of those channels — but is `invalid` to Rami will keep blocking `ready_for_review` and any merge gate that consults it. **Do not reach for `gh` or a GitHub MCP as a shortcut around Rami's state machine.**
+Do not resolve a Rami thread by hand. That does not verify a fix. Use `get_review_results` to check the finding, and its `ready_for_review` field to check the pull request.
 
 ## Escalation
 

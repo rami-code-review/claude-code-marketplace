@@ -12,19 +12,18 @@ On Claude Code this workflow runs through the `rami-review-loop` agent: review p
 
 ## Rami owns Rami review state
 
-Every Rami review thread is part of Rami's state machine. Resolution must come through Rami's MCP tools (`rebut`, `defer`, `dismiss`) — never through any other GitHub channel.
+Every Rami review thread is part of Rami's state machine. During the agent loop, use Rami's MCP tools (`rebut`, `defer`, `dismiss`) to act on findings.
 
-Forbidden GitHub-side actions on Rami threads — across **all channels** (GitHub web UI, REST/GraphQL API, `gh` CLI, and any GitHub MCP server tool):
+During the agent review loop, avoid these actions on Rami threads:
 
 - Clicking "Resolve conversation" on a Rami thread, or the equivalent `gh api` / GraphQL `resolveReviewThread` / GitHub MCP call.
-- Replying to a Rami thread via the GitHub review-thread reply box, the REST API (`POST /pulls/:n/comments` with `in_reply_to`), `gh pr review` / `gh api`, or a GitHub MCP `add_pull_request_review_comment_reply` tool.
 - Editing, deleting, or hiding a Rami review comment by any means.
 - Dismissing the Rami review on the PR.
 - Approving and merging while `ready_for_review` is `false`.
 
-Rami does not ingest signals from these channels. A thread that looks resolved or replied-to via `gh` or a GitHub MCP will still block `ready_for_review`, and the loop will keep reporting it as outstanding. **Do not invoke `gh` or GitHub MCP tools against Rami threads during the loop.** They are fine for unrelated PR work (reading diffs, opening PRs, checking CI), but never for resolving, replying to, or dismissing Rami findings.
+Use the Rami MCP `rebut` tool for disputes during the agent loop. If the person asking is neither the PR author nor someone with write access to the target repository, explain who can rebut. Do not submit it on their behalf through your credentials or another channel. If you can't dispute a finding yourself, reply directly under Rami's comment with your evidence and ask the pull request's author or a maintainer with write access to dispute it. Rami judges their dispute, and they can point to your reply. On GitHub, the PR author or a writer on the target repository can dispute an open finding by replying directly under Rami's comment with evidence. Rami judges the reply if it classifies it as a rebuttal. For an explicit dispute, use `rebut`, `disagree`, or `challenge` as the first word after the Rami command trigger in that reply, followed by evidence. When Rami judges the dispute, it replies with its verdict. A GitHub dispute from someone who is neither the PR author nor a writer gets no verdict. A plain reply is silent when permission cannot be read. An explicit rebuttal can get a failed reply if Rami cannot read the permission. MCP returns a permission error instead of a verdict. Explicit questions keep their plan's access rules. Dispute each finding through one channel, using `rebut` or replying directly under Rami's comment. After a verdict, move on unless you have new evidence. If you do, dispute again through the same channel. After a GitHub dispute, use `get_review_results` to check the current review state.
 
-This rule is about Rami **findings** — the `kind: "finding"` blockers, settled only through Rami's tools. An `unresolved_thread` blocker is a different thing (a PR review thread not tracked as a finding) and is the one exception — Phase 2 covers how to handle it.
+This workflow applies to Rami findings (`kind: "finding"`). Phase 2 also explains how to handle an `unresolved_thread` blocker on a PR thread Rami does not track as a finding.
 
 The authoritative done signal is `ready_for_review == true` from `get_review_results`. Trust that field over what GitHub's UI, `gh`, or any GitHub MCP reports about thread state.
 
@@ -76,7 +75,7 @@ If the caller did not supply `pr_url`, run Phase 1 to detect it from the current
    - **Fix.** Call `get_fix_prompt(pr_url, content_hash)` on the Rami MCP server for the full detail (problem, risk, suggested fix), then apply the change with the Edit tool. This works for carried-over findings (`from_prior_review: true`) too.
    - **Rebut.** Only when you have one of the four valid reasons: false positive, framework guarantee, intentional design, duplicate. Call `rebut(pr_url, content_hash, author_reply="<one paragraph: reason + evidence>")` on the Rami MCP server.
      - `verdict: valid` → finding dismissed by Rami; move on.
-     - `verdict: invalid` or `partial` → **must fix.** Push a code change that addresses Rami's specific concern, or stop the loop and report it under **Needs user decision**. Do **not** fall back to a GitHub thread reply, "Resolve conversation" click, `gh` command, or GitHub MCP call — Rami doesn't ingest any of those, so the thread will keep blocking `ready_for_review`.
+     - `verdict: invalid` or `partial` → Push a fix or stop and report it under **Needs user decision**. If you have new evidence, dispute again through the same channel. Do not resolve a Rami thread by hand. That does not verify a fix. Use `get_review_results` to check the finding.
      - `status: review_required` → the PR head has moved past the commit Rami reviewed, so no judge ran and nothing was recorded. Call `get_review_results` (it reviews the new commit and reconciles fixes on its own), then re-triage; rebut again only if the finding is still a blocker. Never rebut a finding you have just fixed — pushing it is the whole fix.
 
    See the `rami-rebut-finding` workflow for the full rebuttal protocol.
