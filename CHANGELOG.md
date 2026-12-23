@@ -4,6 +4,14 @@ All notable changes to the Rami plugin are documented here. The version is the `
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.4.10]
+
+### Changed
+
+- The review, rebuttal, and setup skills explain who can dispute a finding and where to put the evidence. The pull request's author or someone with write access can reply directly under Rami's comment. Agent workflows use the Rami MCP rebut tool.
+- Use one channel per finding. After a verdict, dispute again only with new evidence and through the same channel. If you can't dispute a finding yourself, share your evidence with someone who can submit it.
+- Avoid manual resolution of Rami threads. Use get_review_results to check the finding after a fix.
+
 ## [2.4.9]
 
 ### Added

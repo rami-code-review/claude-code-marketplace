@@ -8,4 +8,4 @@ user-invocable: false
 
 Read and follow @${CLAUDE_PLUGIN_ROOT}/workflows/rami-rebut-finding/SKILL.md.
 
-This skill is intentionally triggered by natural-language user intent, not by a `/rami:*` slash command. Use Rami's MCP `rebut` tool as the only state-changing channel for disputed Rami findings; never reply to or resolve the GitHub review thread as a substitute.
+This skill is triggered by natural-language user intent. Follow the referenced workflow and use the Rami MCP `rebut` tool for agent-led disputes. If the person asking is neither the PR author nor someone with write access to the target repository, explain who can rebut. Do not submit it on their behalf through your credentials or another channel. If you can't dispute a finding yourself, reply directly under Rami's comment with your evidence and ask the pull request's author or a maintainer with write access to dispute it. Rami judges their dispute, and they can point to your reply.
