@@ -1,6 +1,6 @@
 {
   "name": "rami",
-  "version": "2.4.10",
+  "version": "2.4.11",
   "description": "AI code review for Claude Code and Codex. Reviews every PR, fixes issues via MCP, you decide what merges.",
   "author": {
     "name": "Rami",
@@ -8,6 +8,8 @@
   },
   "homepage": "https://rami.reviews",
   "repository": "https://github.com/rami-code-review/claude-code-marketplace",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://rami.reviews/privacy",
   "keywords": ["code-review", "ai", "github", "pull-request", "claude-code", "codex", "cursor", "mcp", "autofix"],
   "commands": [
     "./commands/review.md",

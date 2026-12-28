@@ -4,6 +4,12 @@ All notable changes to the Rami plugin are documented here. The version is the `
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.4.11]
+
+### Added
+
+- A `LICENSE` file with the MIT license that the README and the Codex manifest already name, and the `license` and `privacyPolicyUrl` fields in the Claude Code manifest. The Claude plugin directory requires a license before it lists a plugin.
+
 ## [2.4.10]
 
 ### Changed
