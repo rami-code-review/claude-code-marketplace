@@ -20,7 +20,7 @@ touch "$CACHE_FILE" 2>/dev/null
 
 # The directory edition, rami-reviews, runs the same reviews. With both turned
 # on, every command and skill is there twice, so suggest keeping this one.
-duplicate="$(claude plugin list --json 2>/dev/null | awk -F'"' '
+duplicate="$(claude plugin list --json 2>/dev/null </dev/null | awk -F'"' '
   $2 == "id" { id = $4 }
   $2 == "enabled" && $3 ~ /true/ && id ~ /^rami-reviews@[A-Za-z0-9._-]+$/ { print id; exit }
 ')"
