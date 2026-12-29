@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- When the `rami-reviews` plugin from the Claude plugin directory is also on, the daily check at session start says so and gives the command that turns it off. `/rami:doctor` and `/rami-reviews:doctor` check for this too.
+- When the `rami-reviews` plugin from the Claude plugin directory is also on, the daily check at session start says so and gives the command that turns it off. `/rami:doctor` checks for this too.
 
 ### Changed
 

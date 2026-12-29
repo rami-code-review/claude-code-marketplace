@@ -27,7 +27,7 @@ Two skills answer when you ask in your own words: one disputes a finding ("this 
 - It connects to one server, `https://rami.reviews/mcp`. Claude sends it the repository's address and branch name, the pull request's address, the text of a dispute, and any decision you ask it to record. Rami reads the code itself through its GitHub App, only in repositories where you added the App.
 - Rami sends code excerpts to model providers to produce the review. The [privacy policy](https://rami.reviews/privacy) lists the providers, what is stored and for how long.
 
-If you already use the separate `rami` plugin, keep only one of the two. They run the same reviews, and you can turn one off in `/plugin`.
+If you already use the separate `rami` plugin, keep only one of the two, because they run the same reviews.
 
 You need a Rami account. Plans and limits are at [rami.reviews](https://rami.reviews). For help, write to support@rami.reviews.
 
