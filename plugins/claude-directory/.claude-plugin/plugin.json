@@ -1,0 +1,14 @@
+{
+  "name": "rami-reviews",
+  "displayName": "Rami Code Review",
+  "version": "2.4.11",
+  "description": "AI code review for Claude Code. Rami reviews every PR, Claude fixes or disputes each finding, you decide what merges.",
+  "author": {
+    "name": "Rami Code Review",
+    "email": "support@rami.reviews"
+  },
+  "homepage": "https://rami.reviews",
+  "repository": "https://github.com/rami-code-review/claude-code-marketplace",
+  "license": "MIT",
+  "keywords": ["code-review", "ai", "github", "pull-request", "mcp", "autofix"]
+}
