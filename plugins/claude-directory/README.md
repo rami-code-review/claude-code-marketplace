@@ -6,17 +6,17 @@ Rami reviews your GitHub pull requests for security problems, bugs and performan
 
 1. Install the [Rami GitHub App](https://github.com/apps/rami-code-remeow) on your repository.
 2. Run `/mcp` in Claude Code, select the Rami server, and sign in with GitHub.
-3. On a branch with an open pull request, run `/rami-code-review:review`.
+3. On a branch with an open pull request, run `/rami-reviews:review`.
 
-`/rami-code-review:setup` walks you through the same steps and checks the connection.
+`/rami-reviews:setup` walks you through the same steps and checks the connection.
 
 ## Commands
 
-- `/rami-code-review:review` runs the review, fix and dispute loop on the current pull request, up to five rounds.
-- `/rami-code-review:review-status` checks the review without starting a new one.
-- `/rami-code-review:usage` shows your remaining reviews and credits.
-- `/rami-code-review:setup` guides the first connection.
-- `/rami-code-review:doctor` runs a read-only health check.
+- `/rami-reviews:review` runs the review, fix and dispute loop on the current pull request, up to five rounds.
+- `/rami-reviews:review-status` checks the review without starting a new one.
+- `/rami-reviews:usage` shows your remaining reviews and credits.
+- `/rami-reviews:setup` guides the first connection.
+- `/rami-reviews:doctor` runs a read-only health check.
 
 Two skills run when you ask in your own words: one disputes a finding ("this is a false positive"), and one records a standing decision for future reviews ("we decided to do it this way").
 

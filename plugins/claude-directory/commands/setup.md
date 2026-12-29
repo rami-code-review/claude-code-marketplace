@@ -15,7 +15,7 @@ You cannot do this for the user. Ask them to open https://github.com/apps/rami-c
 Ask the user to:
 
 1. Run `/mcp` in Claude Code.
-2. Select `plugin:rami-code-review:rami`.
+2. Select `plugin:rami-reviews:rami`.
 3. Press Enter to log in.
 4. Complete GitHub sign-in in the browser tab that opens.
 5. Return to Claude Code.
@@ -29,7 +29,7 @@ Call `get_usage` on the Rami MCP server. It starts no review and changes nothing
 
 ## Step 4: First review (optional)
 
-If the user has an open pull request in a repository with the App, offer to run `/rami-code-review:review`.
+If the user has an open pull request in a repository with the App, offer to run `/rami-reviews:review`.
 
 ## Troubleshooting
 
@@ -38,4 +38,4 @@ If the user has an open pull request in a repository with the App, offer to run 
 | `auth_required` from `get_usage` | Sign-in not completed | Step 2 |
 | `auth_required` or `not_found` for a real pull request | The GitHub App is not installed on this repository | Step 1, and include this repository |
 | `get_current_branch_pr` returns `not_found` | No pull request for this branch yet | Push the branch and open a pull request |
-| Rate-limited responses | Quota used up for the period | Run `/rami-code-review:usage` |
+| Rate-limited responses | Quota used up for the period | Run `/rami-reviews:usage` |

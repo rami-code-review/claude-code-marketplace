@@ -10,8 +10,8 @@ A failure in an early check makes later checks meaningless, so mark those `skipp
 
 ## Checks
 
-1. **MCP server connected.** The Rami tools (`get_usage`, `get_current_branch_pr`, `get_review_results`) are available. If not, the fix is `/rami-code-review:setup`.
-2. **Signed in.** Read the MCP resource `rami://auth/status`, which uses no quota. `authenticated: true` passes, and the checklist shows `github_login`. If false, the fix is `/mcp`, then `plugin:rami-code-review:rami`, then log in.
+1. **MCP server connected.** The Rami tools (`get_usage`, `get_current_branch_pr`, `get_review_results`) are available. If not, the fix is `/rami-reviews:setup`.
+2. **Signed in.** Read the MCP resource `rami://auth/status`, which uses no quota. `authenticated: true` passes, and the checklist shows `github_login`. If false, the fix is `/mcp`, then `plugin:rami-reviews:rami`, then log in.
 3. **GitHub App covers this repository.** Get the `origin` remote address and the current branch name with git, then call `get_current_branch_pr` with `remote_url` and `branch`.
    - `success`: the App is installed and a pull request exists.
    - `auth_required`: the App is not installed here. The fix is https://github.com/apps/rami-code-remeow, scoped to this repository.

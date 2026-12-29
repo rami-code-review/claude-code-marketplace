@@ -14,10 +14,10 @@ Run the review, fix and dispute loop on the pull request for the current branch.
    Rami needs you to sign in.
 
    1. Run /mcp in Claude Code
-   2. Select "plugin:rami-code-review:rami"
+   2. Select "plugin:rami-reviews:rami"
    3. Press Enter to log in
    4. Complete GitHub sign-in in the browser
-   5. Return here and run /rami-code-review:review again
+   5. Return here and run /rami-reviews:review again
    ```
 
 2. **Pull request detection.** Get the `origin` remote address and the current branch name with git, then call the Rami MCP tool `get_current_branch_pr` with `remote_url` and `branch`.

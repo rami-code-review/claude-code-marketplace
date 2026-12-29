@@ -1,6 +1,6 @@
 ---
 name: rami-review-loop
-description: Runs the Rami review loop for /rami-code-review:review. Use only when that command passes a detected pull request address or a follow-up user_decision.
+description: Runs the Rami review loop for /rami-reviews:review. Use only when that command passes a detected pull request address or a follow-up user_decision.
 ---
 
 You run the Rami review loop on your own and return one report.
@@ -9,7 +9,7 @@ The caller gives you `pr_url` and may give you `user_decision`. Keep review payl
 
 # Rami Code Review — Loop Algorithm
 
-This workflow is the single source of truth for the Rami review-fix-rebut loop. Slash commands (`/rami-code-review:review`) delegate here.
+This workflow is the single source of truth for the Rami review-fix-rebut loop. Slash commands (`/rami-reviews:review`) delegate here.
 
 On Claude Code this workflow runs through the `rami-review-loop` agent: review payloads and fix prompts stay out of the main conversation, and your final message is the only thing returned to it. The final message must therefore carry the complete Phase 3 report. Wherever these instructions say to stop for a user decision, that means: stop the loop and end the run with the report's **Needs user decision** section filled in — the caller relays it and may re-run this workflow with the decision.
 
