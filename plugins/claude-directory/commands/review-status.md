@@ -5,31 +5,20 @@ model: haiku
 
 # Rami Review Status
 
-Report the current Rami review state for the pull request on this branch without triggering a new review.
+Report the Rami review state for the pull request on this branch. Do not start a new review.
 
-If Rami MCP tools are unavailable or unauthenticated, stop and tell the user to authenticate the Rami MCP server in their current client or run the Rami setup workflow, then retry.
+If the Rami tools are not available, stop and ask the user to type `/mcp`, choose the Rami server, and sign in with GitHub.
 
-## Execution
+1. Find the repository's origin address and the current branch name. Call `get_current_branch_pr` with `remote_url` and `branch`. If there is no open pull request, say so and stop.
+2. Call `get_review_status` with the `pr_url`.
+3. Report what it returns:
 
-1. Get the remote and branch:
+| Response | Report |
+|---|---|
+| `pending`, `in_progress` or `queued` | The review is in progress, with its current stage |
+| `completed` and `ready_for_review` is true | Ready, with no blockers |
+| `completed` and `ready_for_review` is false | Not ready, with the number of blockers and a short summary of each. Offer `/rami-reviews:review` |
+| `not_found` | This pull request has no review yet |
+| An error | The error message |
 
-   ```bash
-   REMOTE=$(git remote get-url origin)
-   BRANCH=$(git branch --show-current)
-   ```
-
-   Call `get_current_branch_pr(remote_url=$REMOTE, branch=$BRANCH)` on the Rami MCP server.
-
-2. Call `get_review_status(pr_url)` on the Rami MCP server.
-
-3. Use `ready_for_review` as the authoritative done signal. It is true exactly when `blockers` is empty.
-
-   | Response | Report |
-   |---|---|
-   | `status: pending`, `in_progress`, or `queued` | "Review in progress (stage: `<current_stage>`)" |
-   | `status: completed`, `ready_for_review: true` | "Ready for review. No blockers." |
-   | `status: completed`, `ready_for_review: false` | "Not ready: `<len(blockers)>` blocker(s) outstanding." Summarize findings and unresolved threads, then offer to run the Rami review workflow. |
-   | `status: not_found` | "No review found for this pull request." |
-   | Error | Report the error message. |
-
-Do not infer doneness any other way. A finding must be fixed or rebutted through Rami; an unresolved untracked thread must be handled on GitHub.
+Use only `ready_for_review` to decide whether it is ready.

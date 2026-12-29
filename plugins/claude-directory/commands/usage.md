@@ -5,11 +5,11 @@ model: haiku
 
 # Rami Usage
 
-If Rami MCP tools are unavailable or unauthenticated, stop and tell the user to authenticate the Rami MCP server in their current client or run the Rami setup workflow, then retry.
+If the Rami tools are not available, stop and ask the user to type `/mcp`, choose the Rami server, and sign in with GitHub.
 
-Call `get_usage()` on the Rami MCP server and report:
+Call `get_usage` and report:
 
-- remaining reviews in the current period
-- credit balance, when applicable
-- plan tier
-- reset date
+- the plan
+- the reviews left, the limit, and whether the limit is per day or per month
+- the credit balance
+- whether another review can start now
