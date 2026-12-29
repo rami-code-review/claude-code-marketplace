@@ -34,7 +34,7 @@ SAME_FILES = (
 )
 ALLOWED_FRONTMATTER = {"name", "description", "model"}
 TEXT_RULES = {
-    "install or download step": r"\b(un)?install\w*|\bdownload\w*",
+    "install or download step": r"\b(un)?install\w*|\bdownload\w*|(?<![\w/.-])/plugin\b",
     "shell command": r"\bgit (?!hub)[a-z-]+|\bgh\b|\b(curl|wget|bash|zsh|sudo|chmod)\b|```",
     "package manager": r"\b(npm|npx|pnpm|yarn|bun|bunx|pip|pipx|uv|uvx|brew|cargo|deno)\b",
     "variable": r"\$\w|\$\{",
