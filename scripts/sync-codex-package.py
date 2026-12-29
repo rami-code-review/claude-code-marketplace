@@ -7,8 +7,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE_ROOT = ROOT / "workflows"
-TARGET_ROOT = ROOT / "plugins" / "rami" / "skills"
+SOURCE_ROOT = ROOT / "plugins" / "claude-code" / "workflows"
+TARGET_ROOT = ROOT / "plugins" / "codex" / "skills"
 CODEX_UNSUPPORTED_FRONTMATTER = {"context", "model"}
 REQUIRED_FRONTMATTER = {"name", "description"}
 

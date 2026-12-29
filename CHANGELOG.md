@@ -1,8 +1,18 @@
 # Changelog
 
-All notable changes to the Rami plugin are documented here. The version is the `version` field in `.claude-plugin/plugin.json`, which is the single source of truth that `/rami:upgrade` and the SessionStart update nudge compare against.
+All notable changes to the Rami plugin are documented here. `/rami:upgrade` and the SessionStart update nudge read the latest version from `.claude-plugin/plugin.json` at the top of the repository. The manifests in `plugins/` carry the same version, and `scripts/check-packages.py` compares them.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [2.4.12]
+
+### Added
+
+- When the `rami-reviews` plugin from the Claude plugin directory is also on, the daily check at session start says so and gives the command that turns it off. `/rami:doctor` and `/rami-reviews:doctor` check for this too.
+
+### Changed
+
+- Each package has its own folder: `plugins/claude-code`, `plugins/codex` and `plugins/claude-directory`. Plugin names and install commands stay the same.
 
 ## [2.4.11]
 
