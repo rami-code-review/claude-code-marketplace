@@ -8,7 +8,7 @@
       "name": "rami",
       "source": {
         "source": "local",
-        "path": "./plugins/rami"
+        "path": "./plugins/codex"
       },
       "policy": {
         "installation": "AVAILABLE",

@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Check the rami-reviews package before a release.
+"""Check the three plugin packages before a release.
+
+Every manifest must have the same version. The one at the top of the repository
+counts too, because installed copies read the latest version from it.
 
 plugins/claude-directory holds plain instructions and the hosted MCP server.
 This reports shell commands, setup steps, variables and settings file names in
-its text, and files or versions that no longer match the root plugin.
+its text, and files that no longer match plugins/claude-code.
 """
 
 import json
@@ -15,8 +18,20 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parent.parent
+CLAUDE_CODE = ROOT / "plugins" / "claude-code"
 PACKAGE = ROOT / "plugins" / "claude-directory"
-SAME_AS_ROOT = ("LICENSE", ".mcp.json", ".claude-plugin/icon.png")
+MANIFESTS = (
+    ROOT / ".claude-plugin" / "plugin.json",
+    CLAUDE_CODE / ".claude-plugin" / "plugin.json",
+    ROOT / "plugins" / "codex" / ".codex-plugin" / "plugin.json",
+    PACKAGE / ".claude-plugin" / "plugin.json",
+)
+SAME_FILES = (
+    (ROOT / "LICENSE", CLAUDE_CODE / "LICENSE"),
+    (ROOT / "LICENSE", PACKAGE / "LICENSE"),
+    (CLAUDE_CODE / ".mcp.json", PACKAGE / ".mcp.json"),
+    (CLAUDE_CODE / ".claude-plugin" / "icon.png", PACKAGE / ".claude-plugin" / "icon.png"),
+)
 ALLOWED_FRONTMATTER = {"name", "description", "model"}
 TEXT_RULES = {
     "install or download step": r"\b(un)?install\w*|\bdownload\w*",
@@ -45,16 +60,17 @@ def read(path: Path, parse: Callable[[bytes], Any], problems: list[str]) -> Any:
 
 def main() -> int:
     problems: list[str] = []
-    versions = [
-        read(base / ".claude-plugin" / "plugin.json", lambda data: json.loads(data)["version"], problems)
-        for base in (ROOT, PACKAGE)
-    ]
-    if None not in versions and versions[0] != versions[1]:
-        problems.append(f"version is {versions[1]}, the root plugin is {versions[0]}")
-    for name in SAME_AS_ROOT:
-        copies = [read(base / name, bytes, problems) for base in (ROOT, PACKAGE)]
-        if None not in copies and copies[0] != copies[1]:
-            problems.append(f"{name} differs from the root plugin")
+    versions = {
+        path.relative_to(ROOT).as_posix(): read(path, lambda data: json.loads(data)["version"], problems)
+        for path in MANIFESTS
+    }
+    if len(set(versions.values()) - {None}) > 1:
+        problems.append(f"versions differ: {versions}")
+    for pair in SAME_FILES:
+        original, copy = (read(path, bytes, problems) for path in pair)
+        if None not in (original, copy) and original != copy:
+            names = [path.relative_to(ROOT).as_posix() for path in pair]
+            problems.append(f"{names[1]} differs from {names[0]}")
 
     for path in sorted(PACKAGE.rglob("*.md")):
         name = path.relative_to(PACKAGE).as_posix()
@@ -77,7 +93,7 @@ def main() -> int:
             if name != "README.md" and (match := re.search(ADDRESS, checked)):
                 problems.append(f"{name}:{number}: web address: {match.group(0)!r}")
 
-    print("\n".join(problems) or "plugins/claude-directory: no known problems", file=sys.stderr if problems else sys.stdout)
+    print("\n".join(problems) or "plugins: no known problems", file=sys.stderr if problems else sys.stdout)
     return int(bool(problems))
 
 

@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "rami",
-      "source": "./",
+      "source": "./plugins/claude-code",
       "description": "AI code review for Claude Code and Codex. Reviews every PR, fixes issues via MCP, you decide what merges.",
       "author": {
         "name": "Rami",

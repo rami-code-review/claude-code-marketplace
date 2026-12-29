@@ -6,7 +6,17 @@
 
 **Works with Claude Code AND Codex.** Rami reviews every PR for security, bugs, and performance — then fixes the findings through MCP. You stay in control of what merges.
 
-Both clients are first-class: Claude Code loads the root plugin package, while Codex installs its isolated package from `plugins/rami` through the same marketplace repository.
+## Which plugin to install
+
+This repository holds three packages. They use the same Rami server and run the same reviews, so you need only one for each client.
+
+| Package | Plugin name | For |
+|---|---|---|
+| [`plugins/claude-code`](plugins/claude-code) | `rami` | Claude Code, installed from this repository's marketplace. The steps are below. |
+| [`plugins/codex`](plugins/codex) | `rami` | Codex, installed from the same marketplace. |
+| [`plugins/claude-directory`](plugins/claude-directory) | `rami-reviews` | The Claude plugin directory, which delivers its updates. It runs no hooks or scripts. |
+
+If you have both `rami` and `rami-reviews`, keep one. `rami` tells you when it finds the other, and `/rami:doctor` shows the command that turns either one off. To keep `rami`, find the full name of the other with `claude plugin list`, then run `claude plugin disable rami-reviews@<name>`.
 
 <p align="center">
   <img src="https://rami.reviews/static/images/rami_pr_check.png" alt="Rami PR check" width="720">
