@@ -4,32 +4,13 @@ description: Check the Rami connection, GitHub App coverage and quota without ch
 
 # Rami Doctor
 
-Read-only diagnosis. Run every check, then print one checklist. Change nothing. Each failed check names the step that fixes it.
+Make every check, then print one checklist. Change nothing. When an early check fails, mark the later ones as skipped.
 
-A failure in an early check makes later checks meaningless, so mark those `skipped` rather than failed.
+1. **Connected and signed in.** Call `get_usage`. If the Rami tools are missing or ask for sign-in, this fails. The fix is `/mcp`, then the Rami server, then sign in with GitHub.
+2. **Quota.** In the same response, `can_execute_review` is true. Show the plan, the reviews left and the credits. If it is false, warn that no reviews or credits are left.
+3. **GitHub App covers this repository.** Find the repository's origin address and the current branch name, then call `get_current_branch_pr` with `remote_url` and `branch`.
+   - `success`: it passes, with the pull request's number.
+   - `not_found`: the App has access, but this branch has no open pull request. Show a warning.
+   - An error that Rami can't access the repository: it fails. The fix is to add the Rami GitHub App, named `rami-code-remeow`, to this repository.
 
-## Checks
-
-1. **MCP server connected.** The Rami tools (`get_usage`, `get_current_branch_pr`, `get_review_results`) are available. If not, the fix is `/rami-reviews:setup`.
-2. **Signed in.** Read the MCP resource `rami://auth/status`, which uses no quota. `authenticated: true` passes, and the checklist shows `github_login`. If false, the fix is `/mcp`, then `plugin:rami-reviews:rami`, then log in.
-3. **GitHub App covers this repository.** Get the `origin` remote address and the current branch name with git, then call `get_current_branch_pr` with `remote_url` and `branch`.
-   - `success`: the App is installed and a pull request exists.
-   - `auth_required`: the App is not installed here. The fix is https://github.com/apps/rami-code-remeow, scoped to this repository.
-   - `not_found`: the App is reachable, but this branch has no open pull request. Report it as a warning.
-4. **Quota.** Call `get_usage`. `can_execute_review: true` passes, with the plan, the remaining reviews and the credits. If false, warn and point to `dashboard_url`.
-
-## Report
-
-Print one checklist with ✓, ✗, ⚠ or `skipped` for each check, then a one-line verdict:
-
-```text
-Rami doctor
-  ✓ MCP server connected
-  ✓ Signed in (octocat)
-  ✓ GitHub App covers this repository (PR #128)
-  ✓ Quota: pro, 87 left
-
-Verdict: ready to review.
-```
-
-If any ✗ remains, the verdict is "not ready" and names the single next step.
+Print ✓, ✗, ⚠ or "skipped" for each check, then one line with the verdict. If any check failed, the verdict is "not ready" and names the next step.
