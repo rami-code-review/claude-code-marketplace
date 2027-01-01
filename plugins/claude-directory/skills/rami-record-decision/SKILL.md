@@ -11,7 +11,7 @@ Use the Rami tool `record_decision` to tell Rami about a decision this repositor
 
 | Situation | What to use |
 |---|---|
-| Rami flagged code that is right because of a deliberate choice | `rebut`. An accepted dispute already teaches Rami the decision. |
+| Rami flagged code that is right because of a deliberate choice | `rebut`. |
 | The user states a lasting decision and no finding is involved | `record_decision` |
 | A design document in the repository settles how something must work | `record_decision`, citing the document |
 | The user wants a finding to go away | Fix it, `rebut` it or `defer` it. Do not record a decision. |

@@ -4,6 +4,12 @@ All notable changes to the Rami plugin are documented here. `/rami:upgrade` and 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.4.13]
+
+### Fixed
+
+- The record-decision skill no longer says that every accepted rebuttal becomes a repository decision.
+
 ## [2.4.12]
 
 ### Added
