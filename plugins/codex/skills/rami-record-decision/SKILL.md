@@ -11,7 +11,7 @@ Use the Rami MCP `record_decision` tool to tell Rami about a decision this repos
 
 | Situation | Tool |
 |-----------|------|
-| Rami flagged code that is correct because of a deliberate choice | `rebut` the finding. An accepted rebuttal already teaches Rami the decision. |
+| Rami flagged code that is correct because of a deliberate choice | `rebut` the finding. |
 | The user states a durable decision, or you just made one together, and no finding is involved | `record_decision` |
 | A design document or ADR in the repository settles how something must work | `record_decision`, citing the document |
 | You want a finding to go away | Not `record_decision`. Fix it, `rebut` it, or `defer` it. |
