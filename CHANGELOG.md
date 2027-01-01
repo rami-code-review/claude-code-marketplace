@@ -4,6 +4,12 @@ All notable changes to the Rami plugin are documented here. `/rami:upgrade` and 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.4.14]
+
+### Fixed
+
+- The record-decision skill now explains who can record or repeat a decision and how it can affect later reviews.
+
 ## [2.4.13]
 
 ### Fixed
