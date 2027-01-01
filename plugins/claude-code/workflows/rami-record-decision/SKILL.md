@@ -5,7 +5,7 @@ description: Use when the user or the code establishes a standing decision about
 
 # Rami Record Decision
 
-Use the Rami MCP `record_decision` tool to tell Rami about a decision this repository has made, so future reviews stop flagging code that follows it.
+Use the Rami MCP `record_decision` tool to tell Rami about a decision this repository has made, so future reviews can take it into account.
 
 ## Decide first: record_decision or rebut
 
@@ -16,7 +16,7 @@ Use the Rami MCP `record_decision` tool to tell Rami about a decision this repos
 | A design document or ADR in the repository settles how something must work | `record_decision`, citing the document |
 | You want a finding to go away | Not `record_decision`. Fix it, `rebut` it, or `defer` it. |
 
-Never record a decision to silence a finding you have not rebutted. Rami treats recorded decisions as the team's own rules; a decision that exists only to clear a blocker is a false rule every later review inherits.
+Never record a decision to silence a finding you have not rebutted. Rami treats recorded decisions as the team's own rules; a decision that exists only to clear a blocker is a false rule that can mislead later reviews.
 
 ## How to record
 
@@ -39,7 +39,7 @@ Anchor the decision to the files or directories it governs whenever you can. A d
 
 ## What happens next
 
-- The decision is recorded for the organization or account the pull request is billed to. Only members of that organization, or that account's owner, can record one.
+- The decision is recorded for the organization or account the pull request is billed to. To record or repeat one, you need write access to the repository, and you must belong to that organization or own that account.
 - It starts **unverified** and does not shape reviews yet. It becomes **active** when another pull request records the same decision, or a teammate confirms it on the repository's Self-tuning page in the Rami console.
 - Active decisions shape reviews only on plans that apply learned context (Pro+ for personal accounts, Team+ for organizations). On other plans the decision is kept and starts applying after an upgrade.
 - Recording the same decision again from the same pull request changes nothing.

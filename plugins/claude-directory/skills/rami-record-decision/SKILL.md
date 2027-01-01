@@ -5,7 +5,7 @@ description: Use when the user states a standing decision about the repository t
 
 # Rami Record Decision
 
-Use the Rami tool `record_decision` to tell Rami about a decision this repository has made, so future reviews stop flagging code that follows it.
+Use the Rami tool `record_decision` to tell Rami about a decision this repository has made, so future reviews can take it into account.
 
 ## Record it or dispute it
 
@@ -16,7 +16,7 @@ Use the Rami tool `record_decision` to tell Rami about a decision this repositor
 | A design document in the repository settles how something must work | `record_decision`, citing the document |
 | The user wants a finding to go away | Fix it, `rebut` it or `defer` it. Do not record a decision. |
 
-Never record a decision only to clear a finding. Rami treats decisions as the team's own rules, so every later review would follow a false one.
+Never record a decision only to clear a finding. Rami treats recorded decisions as the team's own rules; a decision that exists only to clear a blocker is a false rule that can mislead later reviews.
 
 ## How to record
 
@@ -29,7 +29,7 @@ Never record a decision only to clear a finding. Rami treats decisions as the te
 
 ## What happens next
 
-- The decision is recorded for the organization or account that pays for the pull request. Only its members can record one.
+- The decision is recorded for the organization or account that pays for the pull request. To record or repeat one, you need write access to the repository, and you must belong to that organization or own that account.
 - It starts unverified and does not shape reviews yet. It becomes active when another pull request records the same decision, or when a teammate confirms it in the Rami console.
 - Active decisions shape reviews on the plans that include learned context. On other plans the decision is kept and applies after a plan change.
 - A decision that a teammate dismissed before stays dismissed.
